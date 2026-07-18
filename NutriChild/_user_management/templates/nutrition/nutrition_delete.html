@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Nutrition{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title text-danger">Delete Nutrition</h2>
+        <p>Are you sure you want to delete this nutrition record?</p>
+
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Child ID:</strong> {{ nutrition.child_id }}</li>
+            <li class="list-group-item"><strong>Meal Type:</strong> {{ nutrition.meal_type }}</li>
+            <li class="list-group-item"><strong>Date:</strong> {{ nutrition.date }}</li>
+            <li class="list-group-item"><strong>Calories:</strong> {{ nutrition.calories }}</li>
+        </ul>
+
+        <form method="POST" action="{% url 'nutrition_delete' nutrition.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a href="{% url 'nutrition_list' %}" class="btn btn-outline-dark">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Donation Details{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Donation Details</h2>
+        <p><strong>Donor ID:</strong> {{ donation.donor_id }}</p>
+        <p><strong>Full Name:</strong> {{ donation.full_name }}</p>
+        <p><strong>Contact Info:</strong> {{ donation.contact_info }}</p>
+        <p><strong>Donation Date:</strong> {{ donation.donation_date }}</p>
+        <p><strong>Donation Amount:</strong> {{ donation.donation_amount }}</p>
+        <p><strong>Donation Type:</strong> {{ donation.donation_type }}</p>
+        <p><strong>Payment Method:</strong> {{ donation.payment_method }}</p>
+        <p><strong>Purpose:</strong> {{ donation.purpose }}</p>
+        <p><strong>Receipt Number:</strong> {{ donation.receipt_number }}</p>
+        <p><strong>Acknowledgment Status:</strong> {{ donation.acknowledgment_status }}</p>
+        <p><strong>Notes:</strong> {{ donation.notes }}</p>
+
+        <div class="mt-3">
+            <a class="btn btn-secondary" href="{% url 'donation_update' donation.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'donation_delete' donation.id %}">Delete</a>
+            <a class="btn btn-outline-dark" href="{% url 'donation_list' %}">Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

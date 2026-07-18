@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Sponsors{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Sponsors</h2>
+    <a class="btn btn-success" href="{% url 'sponsor_form' %}">Add Sponsor</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Organization</th>
+            <th>Contact Info</th>
+            <th>Sponsorship Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sponsor in sponsors %}
+            <tr>
+                <td>{{ sponsor.full_name }}</td>
+                <td>{{ sponsor.organization_name }}</td>
+                <td>{{ sponsor.contact_info }}</td>
+                <td>{{ sponsor.sponsorship_type }}</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="{% url 'sponsor_cd' sponsor.id %}">Manage</a>
+
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No sponsors found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

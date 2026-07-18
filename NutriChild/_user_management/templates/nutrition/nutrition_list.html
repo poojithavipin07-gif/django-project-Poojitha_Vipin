@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Nutrition Records{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Nutrition Records</h2>
+    <a class="btn btn-success" href="{% url 'nutrition_form' %}">Add Nutrition Record</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Meal Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Dietary Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for nutrition in nutrition_records %}
+            <tr>
+                <td>{{ nutrition.meal_name }}</td>
+                <td>{{ nutrition.meal_date }}</td>
+                <td>{{ nutrition.meal_time }}</td>
+                <td>{{ nutrition.dietary_type }}</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="{% url 'nutrition_detail' nutrition.id %}">Manage</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No nutrition records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

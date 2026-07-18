@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Nutrition Details{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Nutrition Details</h2>
+        <p><strong>Meal Name:</strong> {{ nutrition.meal_name }}</p>
+        <p><strong>Meal Date:</strong> {{ nutrition.meal_date }}</p>
+        <p><strong>Meal Time:</strong> {{ nutrition.meal_time }}</p>
+        <p><strong>Food Items:</strong> {{ nutrition.food_items }}</p>
+        <p><strong>Nutritional Info:</strong> {{ nutrition.nutritional_info }}</p>
+        <p><strong>Age Group:</strong> {{ nutrition.age_group }}</p>
+        <p><strong>Dietary Type:</strong> {{ nutrition.dietary_type }}</p>
+        <p><strong>Portion Size:</strong> {{ nutrition.portion_size }}</p>
+        <p><strong>Meal Status:</strong> {{ nutrition.meal_status }}</p>
+        <p><strong>Feedback Notes:</strong> {{ nutrition.feedback_notes }}</p>
+
+        <div class="mt-3">
+            <a class="btn btn-secondary" href="{% url 'nutrition_update' nutrition.id %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'nutrition_delete' nutrition.id %}">Delete</a>
+            <a class="btn btn-outline-dark" href="{% url 'nutrition_list' %}">Back</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

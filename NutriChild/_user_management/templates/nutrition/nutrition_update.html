@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Nutrition{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Update Nutrition</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Meal Name</label>
+                <input type="text" name="meal_name" value="{{ nutrition.meal_name }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Meal Date</label>
+                <input type="date" name="meal_date" value="{{ nutrition.meal_date }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Meal Time</label>
+                <input type="time" name="meal_time" value="{{ nutrition.meal_time }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Food Items</label>
+                <textarea name="food_items" class="form-control" rows="3" required>{{ nutrition.food_items }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nutritional Info</label>
+                <textarea name="nutritional_info" class="form-control" rows="3" required>{{ nutrition.nutritional_info }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Age Group</label>
+                <input type="text" name="age_group" value="{{ nutrition.age_group }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Dietary Type</label>
+                <input type="text" name="dietary_type" value="{{ nutrition.dietary_type }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Portion Size</label>
+                <input type="number" step="0.01" name="portion_size" value="{{ nutrition.portion_size }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Meal Status</label>
+                <input type="text" name="meal_status" value="{{ nutrition.meal_status }}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Feedback Notes</label>
+                <textarea name="feedback_notes" class="form-control" rows="3">{{ nutrition.feedback_notes }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a href="{% url 'nutrition_list' %}" class="btn btn-outline-dark">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

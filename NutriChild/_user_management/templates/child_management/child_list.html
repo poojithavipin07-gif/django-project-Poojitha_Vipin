@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Children{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Children</h2>
+    <a class="btn btn-success" href="{% url 'child_form' %}">Add Child</a>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Orphanage Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for child in children %}
+            <tr>
+                <td>{{ child.full_name }}</td>
+                <td>{{ child.gender }}</td>
+                <td>{{ child.age }}</td>
+                <td>{{ child.orphanages }}</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="{% url 'child_detail' child.id %}">Manage</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No children found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

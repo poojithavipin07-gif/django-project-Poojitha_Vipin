@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Child{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title text-danger">Delete Child</h2>
+        <p>Are you sure you want to delete this child record?</p>
+
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Full Name:</strong> {{ child.full_name }}</li>
+            <li class="list-group-item"><strong>Gender:</strong> {{ child.gender }}</li>
+            <li class="list-group-item"><strong>Age:</strong> {{ child.age }}</li>
+            <li class="list-group-item"><strong>Orphanage Date:</strong> {{ child.orphanages }}</li>
+        </ul>
+
+        <form method="POST" action="{% url 'child_delete' child.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a href="{% url 'child_list' %}" class="btn btn-outline-dark">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Sponsor Action{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">Confirm Sponsor Action</h2>
+        <p>Here are the current details of this sponsor:</p>
+
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Full Name:</strong> {{ sponsor.full_name }}</li>
+            <li class="list-group-item"><strong>Organization Name:</strong> {{ sponsor.organization_name }}</li>
+            <li class="list-group-item"><strong>Contact Info:</strong> {{ sponsor.contact_info }}</li>
+            <li class="list-group-item"><strong>Sponsorship Type:</strong> {{ sponsor.sponsorship_type }}</li>
+            <li class="list-group-item"><strong>Child ID:</strong> {{ sponsor.child_id }}</li>
+            <li class="list-group-item"><strong>Orphanage ID:</strong> {{ sponsor.orphanage_id }}</li>
+            <li class="list-group-item"><strong>Start Date:</strong> {{ sponsor.start_date }}</li>
+            <li class="list-group-item"><strong>End Date:</strong> {{ sponsor.end_date }}</li>
+            <li class="list-group-item"><strong>Contribution Frequency:</strong> {{ sponsor.contribution_frequency }}</li>
+            <li class="list-group-item"><strong>Contribution Amount:</strong> {{ sponsor.contribution_amount }}</li>
+            <li class="list-group-item"><strong>Payment Method:</strong> {{ sponsor.payment_method }}</li>
+            <li class="list-group-item"><strong>Status:</strong> {{ sponsor.status }}</li>
+            <li class="list-group-item"><strong>Notes:</strong> {{ sponsor.notes }}</li>
+        </ul>
+
+        <p class="text-danger">Do you want to edit these details or delete this sponsor completely?</p>
+
+        <div class="d-flex gap-2">
+            <!-- Edit button -->
+            <a class="btn btn-secondary" href="{% url 'sponsor_update' sponsor.id %}">Edit</a>
+
+            <!-- Delete confirmation form -->
+            <form method="POST" action="{% url 'sponsor_delete' sponsor.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+
+            <!-- Cancel button -->
+            <a class="btn btn-outline-dark" href="{% url 'sponsor_list' %}">Cancel</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

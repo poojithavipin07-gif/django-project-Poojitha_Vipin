@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if child %}Edit Child{% else %}Add Child{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">{% if child %}Edit Child{% else %}Add Child{% endif %}</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <input type="text" name="gender" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Age</label>
+                <input type="number" step="0.01" name="age" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Orphanage Date</label>
+                <input type="date" name="orphanages" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
